@@ -5,6 +5,20 @@ import { buildDashboard } from "./dashboard/dashboard.js";
 
 const portfolio = document.getElementById("portfolio");
 const portfolioContent = document.getElementById("portfolio-content");
+const portfolioLogo = document.getElementById("portfolio-websection-logo");
+const openDashboardButton = document.getElementById("portfolio-open-dashboard");
+
+// Which first layer the section starts on: the three cards (false) or the
+// statistics dashboard (true). Either way the cards' "Open dashboard" button
+// leads to the dashboard.
+const USE_DASHBOARD = false;
+
+// The first-layer cards, in sidebar order.
+const CARDS = [
+    { section: "myWorks",  icon: "icons/Cube.png",         label: "My Works" },
+    { section: "projects", icon: "icons/cube_focus.png",   label: "Projects" },
+    { section: "skills",   icon: "icons/address_book.png", label: "Skills" },
+];
 
 // Each section's markup for #portfolio-active-content. My Works and Skills
 // carry their tab bars; Projects is one empty stage that my_projects.js fills.
@@ -48,10 +62,49 @@ const PANEL_MS = 320; // slide time per panel crossed - keeps speed constant
 let activeSection = null;
 let shellBuilt = false;
 let transitioning = false;
+// Whether the current shell was opened from the dashboard. Only then does the
+// sidebar get an "Overview" button back to it.
+let fromDashboard = false;
 
-// The first layer: the overview dashboard. Shown on load and again whenever
-// the sidebar's Overview button is pressed - that tears the activated shell
-// down, so the next section click builds it fresh.
+// The pill above the cards and the button below them belong to the cards
+// layer only: the dashboard has its own header, the shell its own sidebar.
+function showCardsChrome(shown) {
+    if (portfolioLogo) portfolioLogo.hidden = !shown;
+    if (openDashboardButton) openDashboardButton.hidden = !shown;
+}
+
+// The first layer, cards version: three big cards under the "Portfolio" pill.
+// A click (or Enter/Space) opens that section in the activated shell.
+function mountCards() {
+    if (!portfolioContent) return;
+
+    activeSection = null;
+    shellBuilt = false;
+    transitioning = false;
+    fromDashboard = false;
+
+    showCardsChrome(true);
+    portfolioContent.innerHTML = CARDS.map(card => `
+        <div class="portfolio-section" data-section="${card.section}" role="button" tabindex="0">
+            <img src="${card.icon}" alt="" class="portfolio-section-icon">
+            <h2>${card.label}</h2>
+        </div>
+    `).join("");
+
+    portfolioContent.querySelectorAll(".portfolio-section").forEach(card => {
+        const open = () => openSection(card.dataset.section);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            open();
+        });
+    });
+}
+
+// The first layer, dashboard version (USE_DASHBOARD). Shown on load and again
+// whenever the sidebar's Overview button is pressed - that tears the activated
+// shell down, so the next section click builds it fresh.
 function mountDashboard() {
     if (!portfolioContent) return;
 
@@ -59,6 +112,9 @@ function mountDashboard() {
     shellBuilt = false;
     transitioning = false;
 
+    fromDashboard = true;
+
+    showCardsChrome(false);
     portfolioContent.replaceChildren(buildDashboard(openSection));
     // navbar.js keeps the bar hidden while the overview fills the screen.
     document.dispatchEvent(new CustomEvent("portfolio:layer"));
@@ -89,6 +145,7 @@ function bringPortfolioIntoView() {
 // section click. Later clicks keep this shell and only swap the content, so the
 // sidebar never re-renders and the content can animate its own way in/out.
 function buildShell() {
+    showCardsChrome(false);
     portfolioContent.innerHTML = `
         <div id="portfolio-content-activated">
             <div id="portfolio-navigation-activated">
@@ -112,10 +169,11 @@ function buildShell() {
                     <h3>Skills</h3>
                 </div>
 
+                ${fromDashboard ? `
                 <button type="button" class="portfolio-overview-activated" id="portfolioOverview">
                     <img src="icons/Grid.png" alt="" class="portfolio-overview-icon">
                     <h3>Overview</h3>
-                </button>
+                </button>` : ""}
 
             </div>
 
@@ -271,4 +329,7 @@ function addPortfolioListeners() {
         ?.addEventListener("click", () => renderPortfolio("skills"));
 }
 
-mountDashboard();
+openDashboardButton?.addEventListener("click", showDashboard);
+
+if (USE_DASHBOARD) mountDashboard();
+else mountCards();

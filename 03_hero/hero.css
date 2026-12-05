@@ -17,28 +17,18 @@
 #hero::before {
   content: "";
   position: absolute;
-  top: 0;
+  /* Shifted up by a share of the section's height (bigger = higher). The
+     emblem is sized by that same height (auto 100%). */
+  top: -20%;
   left: 0;
   width: 100%;
   height: 100%;
-  /* The portrait is a black-and-green outfit on a transparent cutout, so the
-     old straight main-color -> black fade put dark green fabric on dark green
-     ground. Keep the green as a top band only and reach near-black well above
-     the middle, where the body actually sits. */
-  /* Top three stops are unchanged - that's the fast dive to near-black by the
-     middle, where the body sits. What changed is the tail: it used to land on
-     var(--layer0) at 68% and stay flat, and that corner - a ramp that suddenly
-     stops moving - read as a hard horizontal line across the section. Now it
-     decays to black at 100% instead, in shrinking steps so there's no corner. */
-  background: linear-gradient(to bottom,
-    var(--main-color) 0%,
-    #012d19 16%,
-    #00160c 38%,
-    #000f08 50%,
-    #000a05 62%,
-    #000603 74%,
-    #000301 86%,
-    var(--layer0) 100%);
+  /* Emblem wallpaper: white mark on pure black, so its edges melt into the
+     page's black (--layer0) wherever the image stops. */
+  background: var(--layer0) url("../profile_photos/preview.webp") center top / auto 100% no-repeat;
+  /* At full strength the white strokes run through the white copy and make
+     it hard to read. Dimmed to a watermark: raise for a louder emblem. */
+  opacity: 0.43;
   z-index: -1;
   pointer-events: none;
 }
@@ -247,6 +237,14 @@
     flex:0 0 auto;
     height:auto;
     width:100%;
+  }
+  /* The stacked section is taller than it is wide, so `cover` would zoom in
+     on the centre star alone. Size by width instead: the emblem is ~48% of
+     the wallpaper's width, so 190% makes it span about the whole screen. */
+  #hero::before{
+    top:0;
+    background-size:190% auto;
+    background-position:center calc(50% - 150px);
   }
   #hero-photo img{
     /* Stacked layout: the copy above already eats most of the screen, so cap

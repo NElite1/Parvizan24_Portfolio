@@ -83,7 +83,6 @@
     </div>
   </nav>
   <div id="hero">
-    <div id="tsparticles"></div>
     <div id="hero-content">
       <h1>Hi there. My name is Parviz. </h1>
       <h2>
@@ -131,9 +130,14 @@
     </div>
   </div>
   <div id="portfolio">
-    <!-- Filled by portfolio.js: the overview dashboard first, then the
-         section a click on it opens. -->
+    <div id="portfolio-websection-logo">
+      <h3>Portfolio</h3>
+    </div>
+    <!-- Filled by portfolio.js: the three section cards first (or the
+         overview dashboard, see USE_DASHBOARD), then the section a click on
+         one of them opens. The button below the cards opens the dashboard. -->
     <div id="portfolio-content"></div>
+    <button type="button" id="portfolio-open-dashboard" hidden>Open dashboard</button>
     </div>
   </div>
   <div id="contacts">
@@ -149,35 +153,6 @@
   
   <!-- sparkles script -->
   <script>
-    tsParticles.load("tsparticles", {
-      background: { color: { value: "transparent" } },
-      fullScreen: { enable: false, zIndex: 0 },
-      detectRetina: true,
-      fpsLimit: 120,
-      interactivity: {
-        events: {
-          onClick: { enable: true, mode: "push" },
-          onHover: { enable: false },
-          resize: true,
-        },
-        modes: { push: { quantity: 4 } },
-      },
-      particles: {
-        color: { value: "#ffffff" },
-        move: { 
-          direction: "none", 
-          enable: true, 
-          outModes: { default: "out" }, 
-          speed: 0.25,
-          random: true,
-        },
-        number: { density: { enable: true, width: 400, height: 400 }, value: 120 },
-        opacity: { value: { min: 0.10, max: 0.8 } },
-        shape: { type: "circle" },
-        size: { value: { min: 0.3, max: 1.05 } },
-      },
-    });
-
     // Contacts: very light drifting dots in the empty space between cards.
     // (The cursor spotlight that trails the mouse lives in contacts.js.)
     tsParticles.load("contacts-particles", {

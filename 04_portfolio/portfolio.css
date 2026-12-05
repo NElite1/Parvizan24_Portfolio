@@ -47,6 +47,76 @@
     filter: blur(8px);
 }
 
+/* "Portfolio" pill above the three cards. portfolio.js hides it once a
+   section is open (the sidebar has its own title) or under the dashboard. */
+#portfolio-websection-logo{
+  position:absolute;
+  top:50px;
+  left:50%;
+  display:flex;
+  flex-direction:row;
+  justify-content:center;
+  align-items:center;
+  width:150px;
+  background-color:var(--layer0);
+  height:30px;
+  border-width:0px;
+  border-radius:15px;
+  filter:
+     drop-shadow(0 0 5px var(--secondary-color))
+     drop-shadow(0 0 15px var(--secondary-color))
+    ;
+  transform: translateX(-50%);
+  z-index:2;
+}
+#portfolio-websection-logo[hidden]{
+  display:none;
+}
+
+/* "Open dashboard": the pill's twin at the bottom of the cards layer. Green
+   glow on hover, like the cards. */
+#portfolio-open-dashboard{
+  position:absolute;
+  bottom:50px;
+  left:50%;
+  transform: translateX(-50%);
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:30px;
+  padding:0 22px;
+  background-color:var(--layer0);
+  color:var(--text);
+  border:0;
+  border-radius:15px;
+  font-family:Inter, sans-serif;
+  font-size:1rem;
+  font-weight:400;
+  letter-spacing:0.02em;
+  white-space:nowrap;
+  cursor:pointer;
+  filter:
+     drop-shadow(0 0 5px var(--secondary-color))
+     drop-shadow(0 0 15px var(--secondary-color))
+    ;
+  transition:filter .2s ease;
+}
+#portfolio-open-dashboard:hover,
+#portfolio-open-dashboard:focus-visible{
+  filter:
+     drop-shadow(0 0 5px var(--main-color))
+     drop-shadow(0 0 15px var(--main-color))
+    ;
+}
+#portfolio-open-dashboard:focus-visible{
+  outline:2px solid var(--text);
+  outline-offset:3px;
+}
+#portfolio-open-dashboard[hidden]{
+  display:none;
+}
+
 #portfolio-content{
   display:flex;
   flex-direction:row;
@@ -70,6 +140,41 @@
 }
 #portfolio-content:has(> .portfolio-dashboard){
   height:auto;
+}
+
+/* First-layer section cards (My Works, Projects, Skills). */
+.portfolio-section{
+    width:250px;
+    height:250px;
+    display:flex;
+    flex-direction:column;
+    justify-content: center;
+    align-items: center;
+    background-color:var(--layer0);
+    border-width:0px;
+    border-radius:15px;
+    cursor:pointer;
+    filter:
+        drop-shadow(0 0 5px var(--secondary-color))
+        drop-shadow(0 0 15px var(--secondary-color))
+    ;
+    transition: hover, 0.2s;
+}
+.portfolio-section-icon{
+    width:200px;
+    height:200px;
+}
+.portfolio-section:hover,
+.portfolio-section:focus-visible{
+    width:275px;
+    height:275px;
+    filter:
+        drop-shadow(0 0 5px var(--main-color))
+        drop-shadow(0 0 15px var(--main-color))
+}
+.portfolio-section:focus-visible{
+    outline:2px solid var(--text);
+    outline-offset:4px;
 }
 
 
@@ -266,6 +371,20 @@
 
 /* Tablet: identical layout, every block one step smaller ------------------- */
 @media (max-width:1024px){
+    .portfolio-section{
+        width:170px;
+        height:170px;
+    }
+    .portfolio-section-icon{
+        width:126px;
+        height:126px;
+    }
+    .portfolio-section:hover,
+    .portfolio-section:focus-visible{
+        width:188px;
+        height:188px;
+    }
+
     #portfolio-navigation-activated{
         width:112px;
         margin:0 15px;
@@ -308,6 +427,33 @@
         justify-content:flex-start;
         height:auto;
         min-height:0;
+    }
+    /* Idle cards stack in a column, centred in a full-screen section; the
+       top padding clears the "Portfolio" pill. */
+    #portfolio-content:has(> .portfolio-section){
+        justify-content:center;
+        gap:35px;
+        min-height:100vh;
+        box-sizing:border-box;
+        /* Bottom room for the "Open dashboard" button. */
+        padding:100px 0 110px;
+    }
+    #portfolio-open-dashboard{
+        bottom:40px;
+        font-size:0.88rem;
+    }
+    .portfolio-section{
+        width:140px;
+        height:140px;
+    }
+    .portfolio-section-icon{
+        width:100px;
+        height:100px;
+    }
+    .portfolio-section:hover,
+    .portfolio-section:focus-visible{
+        width:140px;
+        height:140px;
     }
 
     /* Activated: navigation moves to the top, content fills the rest. */
