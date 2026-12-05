@@ -9,8 +9,8 @@ const portfolioLogo = document.getElementById("portfolio-websection-logo");
 const openDashboardButton = document.getElementById("portfolio-open-dashboard");
 
 // Which first layer the section starts on: the three cards (false) or the
-// statistics dashboard (true). Either way the cards' "Open dashboard" button
-// leads to the dashboard.
+// statistics dashboard (true). Either way the dashboard is one click away: the
+// cards' "Open dashboard" button and the sidebar's "Dashboard" button.
 const USE_DASHBOARD = false;
 
 // The first-layer cards, in sidebar order.
@@ -62,9 +62,6 @@ const PANEL_MS = 320; // slide time per panel crossed - keeps speed constant
 let activeSection = null;
 let shellBuilt = false;
 let transitioning = false;
-// Whether the current shell was opened from the dashboard. Only then does the
-// sidebar get an "Overview" button back to it.
-let fromDashboard = false;
 
 // The pill above the cards and the button below them belong to the cards
 // layer only: the dashboard has its own header, the shell its own sidebar.
@@ -81,7 +78,6 @@ function mountCards() {
     activeSection = null;
     shellBuilt = false;
     transitioning = false;
-    fromDashboard = false;
 
     showCardsChrome(true);
     portfolioContent.innerHTML = CARDS.map(card => `
@@ -103,7 +99,7 @@ function mountCards() {
 }
 
 // The first layer, dashboard version (USE_DASHBOARD). Shown on load and again
-// whenever the sidebar's Overview button is pressed - that tears the activated
+// whenever the sidebar's Dashboard button is pressed - that tears the activated
 // shell down, so the next section click builds it fresh.
 function mountDashboard() {
     if (!portfolioContent) return;
@@ -111,8 +107,6 @@ function mountDashboard() {
     activeSection = null;
     shellBuilt = false;
     transitioning = false;
-
-    fromDashboard = true;
 
     showCardsChrome(false);
     portfolioContent.replaceChildren(buildDashboard(openSection));
@@ -169,11 +163,12 @@ function buildShell() {
                     <h3>Skills</h3>
                 </div>
 
-                ${fromDashboard ? `
-                <button type="button" class="portfolio-overview-activated" id="portfolioOverview">
-                    <img src="icons/Grid.png" alt="" class="portfolio-overview-icon">
-                    <h3>Overview</h3>
-                </button>` : ""}
+                <!-- The "Portfolio" pill's twin at the bottom of the sidebar.
+                     The icon only shows in the phone tab bar. -->
+                <button type="button" id="portfolio-open-dashboard-activated">
+                    <img src="icons/Grid.png" alt="" class="portfolio-open-dashboard-icon">
+                    <span>Dashboard</span>
+                </button>
 
             </div>
 
@@ -316,7 +311,7 @@ function renderPortfolio(active, options = {}) {
 }
 
 function addPortfolioListeners() {
-    document.getElementById("portfolioOverview")
+    document.getElementById("portfolio-open-dashboard-activated")
         ?.addEventListener("click", showDashboard);
 
     document.getElementById("myWorks")

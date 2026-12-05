@@ -202,8 +202,14 @@
     width:150px;
     margin:0 25px 0 25px;
     box-sizing:border-box;
-    /* Keeps the section cards clear of the absolute "Portfolio" pill above. */
+    /* Keeps the section cards clear of the two absolute pills: "Portfolio"
+       above, the Dashboard button below. */
     padding-top:80px;
+    padding-bottom:80px;
+    /* The padding is the pills' 70px plus this same 10px, so every space in
+       the column comes out equal - and on short screens the tiles shrink
+       instead of touching each other. */
+    gap:10px;
 
     background:#141414;
 
@@ -227,9 +233,11 @@
         transform .25s ease,
         box-shadow .25s ease;
 }
-#portfolio-websection-logo-activated{
+/* The sidebar's two pills share one look: the "Portfolio" title on top and
+   the Dashboard button at the bottom. Restyle both here. */
+#portfolio-websection-logo-activated,
+#portfolio-open-dashboard-activated{
     position:absolute;
-    top:20px;
     left:50%;
     transform:translateX(-50%);
     display:flex;
@@ -257,6 +265,9 @@
         /* Bottom dark edge */
         inset 0 -1px 0 rgba(0,0,0,.45);
 }
+#portfolio-websection-logo-activated{
+    top:20px;
+}
 .portfolio-section-activated{
     width:115px;
     height:125px;
@@ -277,34 +288,41 @@
     width:80px;
     height:80px;
 }
-/* Back to the overview dashboard: a slim button under the section cards. */
-.portfolio-overview-activated{
-    width:115px;
-    height:44px;
-    display:flex;
-    flex-direction:row;
-    justify-content:center;
-    align-items:center;
-    gap:8px;
+/* Opens the overview dashboard. On top of the shared pill: the button reset,
+   the label set like the pill's h3, and the site's green edge on hover. */
+#portfolio-open-dashboard-activated{
+    bottom:20px;
     padding:0;
-    background-color:#252525;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:14px;
     color:var(--text);
+    font-family:Inter, sans-serif;
+    font-size:1rem;
+    font-weight:400;
+    line-height:1.4em;
+    letter-spacing:0.02em;
+    white-space:nowrap;
     cursor:pointer;
     transition:border-color .2s ease, box-shadow .2s ease;
 }
-.portfolio-overview-activated:hover{
+#portfolio-open-dashboard-activated:hover,
+#portfolio-open-dashboard-activated:focus-visible{
     border-color:rgba(0,168,92,.6);
-    box-shadow:0 0 18px -6px #00A85C;
+    box-shadow:
+        0 0 18px -6px #00A85C,
+        0 10px 30px rgba(0,0,0,.45),
+        0 4px 10px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.08),
+        inset 0 -1px 0 rgba(0,0,0,.45);
 }
-.portfolio-overview-activated:focus-visible{
-    outline:2px solid #A06BEE;
+#portfolio-open-dashboard-activated:focus-visible{
+    outline:2px solid var(--text);
     outline-offset:3px;
 }
-.portfolio-overview-icon{
-    width:18px;
-    height:18px;
+#portfolio-open-dashboard-activated:active{
+    transform:translateX(-50%) translateY(1px);
+}
+/* Shown in the phone tab bar only (see the 680px block). */
+.portfolio-open-dashboard-icon{
+    display:none;
 }
 .portfolio-section-clicked{
     width:125px;
@@ -389,8 +407,10 @@
         width:112px;
         margin:0 15px;
         padding-top:70px;
+        padding-bottom:70px;
     }
-    #portfolio-websection-logo-activated{
+    #portfolio-websection-logo-activated,
+    #portfolio-open-dashboard-activated{
         width:95px;
         height:40px;
     }
@@ -406,13 +426,9 @@
         width:96px;
         height:104px;
     }
-    .portfolio-overview-activated{
-        width:88px;
-        height:40px;
-        gap:6px;
-    }
-    .portfolio-overview-activated h3{
-        font-size:0.78rem;
+    /* The label follows the pill's h3, one step smaller here. */
+    #portfolio-open-dashboard-activated{
+        font-size:0.88rem;
     }
 }
 
@@ -493,8 +509,11 @@
         /* Bottom tab bar: sits under the content, away from the site navbar. */
         order:2;
         margin:15px 15px 0;
-        /* The pill is hidden in the horizontal bar - no clearance needed. */
+        /* The title pill is hidden and the Dashboard button is a tab in the
+           row - no clearance needed. */
         padding-top:0;
+        padding-bottom:0;
+        gap:0;
         /* Above the style-selector dock, so the dock hides behind this bar. */
         z-index:21;
     }
@@ -505,22 +524,29 @@
         width:82px;
         height:66px;
     }
-    .portfolio-section-activated h3,
-    .portfolio-overview-activated h3{
+    .portfolio-section-activated h3{
         font-size:0.7rem;
     }
-    /* In the tab bar Overview is a tab like the others (the last one): icon
-       over label. */
-    .portfolio-overview-activated{
+    /* In the tab bar Dashboard is a tab like the others (the last one): icon
+       over label, on the pill's surface with the tiles' radius. */
+    #portfolio-open-dashboard-activated{
+        position:static;
+        transform:none;
         flex-direction:column;
         gap:4px;
         width:70px;
         height:66px;
         border-radius:15px;
+        font-size:0.7rem;
     }
-    .portfolio-overview-icon{
-        width:24px;
-        height:24px;
+    #portfolio-open-dashboard-activated:active{
+        transform:translateY(1px);
+    }
+    /* 28px icon + 4px gap = the tiles' 32px icon, so the labels line up. */
+    .portfolio-open-dashboard-icon{
+        display:block;
+        width:28px;
+        height:28px;
     }
     .portfolio-section-icon-activated{
         width:32px;
@@ -574,7 +600,7 @@
         width:80px;
         height:66px;
     }
-    .portfolio-overview-activated{
+    #portfolio-open-dashboard-activated{
         width:64px;
         height:62px;
     }
